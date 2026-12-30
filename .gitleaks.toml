@@ -1,0 +1,6 @@
+title = "OuiOui gitleaks config"
+[extend]
+useDefault = true
+[allowlist]
+description = "Obviously fake test fixture (not a credential)"
+paths = ['''supabase/functions/_shared/__tests__/ai-anthropic\.test\.ts''']
