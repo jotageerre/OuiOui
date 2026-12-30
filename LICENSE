@@ -1,0 +1,36 @@
+OuiOui — Source-available, all rights reserved
+
+Copyright (c) 2026 Joaquín González Rodríguez. All rights reserved.
+
+1. Scope. This notice applies only to the original source code, text, exercises,
+   translations, designs and other original content authored by Joaquín González
+   Rodríguez ("the Original Work"). It does NOT apply to third-party components,
+   which remain under their own licenses and copyright notices (see
+   THIRD_PARTY_NOTICES.md), including the dependencies installed through npm, the
+   Expo project template components, and the images and other assets credited to
+   their respective authors under Creative Commons or other licenses.
+
+2. What you may do. This repository is made public so that anyone can read it and
+   evaluate it as part of a professional portfolio. You may view the Original Work
+   and, as provided by the GitHub Terms of Service, view and fork this repository
+   on GitHub for that purpose.
+
+3. What you may not do. Except for what section 2 and applicable law (for example,
+   statutory exceptions for quotation, study or interoperability) allow, no license
+   or permission is granted to copy, modify, merge, redistribute, sublicense,
+   publish, deploy, operate as a service, use commercially, train machine-learning
+   models on, or create derivative works of the Original Work. No patent or
+   trademark rights are granted. The name "OuiOui" and its logos are not licensed.
+
+4. Third-party material is not affected. Nothing in this notice restricts the rights
+   you have under the license of any third-party component. In particular, images
+   and other assets published under Creative Commons licenses may be reused under
+   the terms of those licenses, with the attribution recorded in
+   src/content/expression-images.manifest.json and in THIRD_PARTY_NOTICES.md.
+
+5. No warranty. The Original Work is provided "as is", without warranty of any kind.
+   The author is not liable for any claim, damages or other liability arising from
+   its use.
+
+To request permission for any use not covered above, open a private
+security-advisory-style contact request through the repository owner's GitHub profile.
