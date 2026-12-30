@@ -4,6 +4,11 @@ updates:
     directory: /
     schedule: { interval: weekly }
     open-pull-requests-limit: 5
+    ignore:
+      # Las versiones mayores de Expo, React Native y su ecosistema se suben juntas con el SDK (hoy Expo SDK 57),
+      # no paquete a paquete: una PR suelta de «58.x» rompe la instalación. Los parches y menores sí se proponen.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }
