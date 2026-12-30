@@ -1,0 +1,43 @@
+import type { Messages } from '../es-ES/index.ts';
+
+export const misc: Messages['misc'] = {
+  reviewLegend: "Again = you didn't remember it · Hard = you remembered with a lot of effort · Good = with normal effort · Easy = instantly.",
+  byYourPath: 'Based on your path: {{level}} · {{unit}}',
+  tryAgain: 'Try again',
+  tapInOrder: 'Tap the words in order',
+  pairsHint: 'Tap a word and then its translation',
+  pairsPending: 'Now choose the translation of "{{word}}"',
+  section: 'Section {{n}}',
+  unit: 'Unit {{n}}',
+  unitTitle: 'Unit {{n}} · {{title}}',
+  comingSoon: 'Coming soon',
+  startTag: 'START',
+  continueTag: 'CONTINUE',
+};
+
+export const legacy: Messages['legacy'] = {
+  error: 'Error',
+  saveFailed: "Couldn't save your progress",
+  emptySection: "This section doesn't have content yet.",
+  intro: "OuiOui's original lessons: vocabulary, audio and grammar by topic.",
+  level: 'Level {{level}}',
+  soon: 'Coming soon…',
+  tabs: { vocabulary: 'Vocabulary', audio: 'Audio', grammar: 'Grammar' },
+  check: 'Check',
+  hideTranscript: 'Hide transcript',
+  showTranscript: 'Show transcript',
+  correctCount: '{{correct}} / {{total}} correct · ',
+  saving: 'Saving…',
+  points: '+{{n}} points',
+  noNewPoints: 'no new points',
+  nextAudio: 'Next audio',
+  seeFullRule: 'See the full rule and practise',
+  doneReading: "I've finished reading",
+  donePoints: '✅ +{{n}} points',
+  alreadyDone: '✅ Already completed',
+  beatRecord: 'Beat your record to earn more points',
+  repeat: 'Repeat',
+  howSay: 'How do you say…?',
+  finish: 'Finish',
+  next: 'Next',
+};

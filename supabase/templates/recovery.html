@@ -1,0 +1,27 @@
+<!--
+  OuiOui · Plantilla del email «Reset password» de Supabase Auth (se pega a mano en el Dashboard:
+  Authentication → Emails → Templates → Reset password). Usa el enlace estándar {{ .ConfirmationURL }}:
+  Supabase sigue verificando el token (caducidad y un solo uso) y después abre la app.
+  Idioma: el de la interfaz guardado al registrarse (user_metadata.interface_language); por defecto, español.
+  Asunto sugerido: «Crea una contraseña nueva · OuiOui» / «Create a new password · OuiOui»
+-->
+<div style="margin:0;padding:24px;background:#F4F7FB;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#1B2A41">
+  <div style="max-width:480px;margin:0 auto;background:#FFFFFF;border-radius:16px;padding:32px;border:1px solid #E3E8F0">
+    <p style="margin:0 0 8px;font-size:28px;font-weight:800;color:#032965">OuiOui</p>
+    {{ if eq .Data.interface_language "en" }}
+    <h1 style="margin:16px 0 8px;font-size:20px">Create a new password</h1>
+    <p style="margin:0 0 24px;font-size:15px;line-height:1.5">Tap the button on your phone to open OuiOui and choose a new password. The link expires in 1 hour and can only be used once.</p>
+    <a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#1E5EFF;color:#FFFFFF;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:12px">Create new password</a>
+    <p style="margin:20px 0 0;font-size:13px;color:#5B6B82;line-height:1.5">Open this email on the phone where OuiOui is installed. If the button doesn't work, copy this link into your phone's browser:</p>
+    <p style="margin:6px 0 0;font-size:12px;line-height:1.4;word-break:break-all"><a href="{{ .ConfirmationURL }}" style="color:#1E5EFF">{{ .ConfirmationURL }}</a></p>
+    <p style="margin:20px 0 0;font-size:13px;color:#5B6B82;line-height:1.5">If you didn't request this change, ignore this email: your current password is still valid. OuiOui will never ask you for your password by email.</p>
+    {{ else }}
+    <h1 style="margin:16px 0 8px;font-size:20px">Crea una contraseña nueva</h1>
+    <p style="margin:0 0 24px;font-size:15px;line-height:1.5">Pulsa el botón desde tu móvil para abrir OuiOui y elegir una contraseña nueva. El enlace caduca en 1 hora y solo se puede usar una vez.</p>
+    <a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#1E5EFF;color:#FFFFFF;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:12px">Crear nueva contraseña</a>
+    <p style="margin:20px 0 0;font-size:13px;color:#5B6B82;line-height:1.5">Abre este email en el móvil donde tienes instalada OuiOui. Si el botón no funciona, copia este enlace en el navegador del móvil:</p>
+    <p style="margin:6px 0 0;font-size:12px;line-height:1.4;word-break:break-all"><a href="{{ .ConfirmationURL }}" style="color:#1E5EFF">{{ .ConfirmationURL }}</a></p>
+    <p style="margin:20px 0 0;font-size:13px;color:#5B6B82;line-height:1.5">Si no pediste este cambio, ignora este email: tu contraseña actual sigue siendo válida. OuiOui nunca te pedirá tu contraseña por email.</p>
+    {{ end }}
+  </div>
+</div>

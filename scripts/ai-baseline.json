@@ -1,0 +1,37 @@
+{
+  "_comment": "Baseline MEDIDO de ai_generations (03–10/10/2026, llamadas correctas) + smoke del AI Gateway (11/10/2026). sample = nº de llamadas; las que tienen sample < 5 son DATA INSUFFICIENT y heredan la estimación de la función indicada en 'assumed_from'. Tokens de salida de gpt-oss incluyen el razonamiento.",
+  "measured_at": "2026-10-11",
+  "pricing": {
+    "_comment": "Tarifas de ai_pricing (verificar en la consola de Groq). USD.",
+    "llm_input_per_m": 0.15,
+    "llm_output_per_m": 0.60,
+    "stt_per_hour": 0.111,
+    "stt_min_seconds": 10
+  },
+  "provider_limits": {
+    "_comment": "Groq plan gratuito (docs oficiales, 10/10/2026): gpt-oss-120b 30 RPM / 1K RPD / 8K TPM / 200K TPD; whisper 20 RPM / 2K RPD / 28.8K s audio al día.",
+    "llm_rpd": 1000, "llm_tpd": 200000, "llm_tpm": 8000, "llm_rpm": 30,
+    "stt_rpd": 2000, "stt_audio_seconds_day": 28800, "stt_rpm": 20
+  },
+  "features": {
+    "evaluate_writing":      { "kind": "llm", "sample": 61,  "input_tokens": 1687, "output_tokens": 811,  "latency_ms": 2430 },
+    "delf_writing":          { "kind": "llm", "sample": 0,   "input_tokens": 1687, "output_tokens": 811,  "latency_ms": 2430, "assumed_from": "evaluate_writing" },
+    "carnet_correction":     { "kind": "llm", "sample": 1,   "input_tokens": 1683, "output_tokens": 593,  "latency_ms": 2400, "assumed_from": "evaluate_writing (n=1)" },
+    "speech_transcription":  { "kind": "stt", "sample": 116, "audio_seconds": 6.7, "latency_ms": 414 },
+    "evaluate_speaking":     { "kind": "llm", "sample": 59,  "input_tokens": 1137, "output_tokens": 861,  "latency_ms": 2480 },
+    "delf_speaking":         { "kind": "llm", "sample": 0,   "input_tokens": 1137, "output_tokens": 861,  "latency_ms": 2480, "assumed_from": "evaluate_speaking" },
+    "conversation_turn":     { "kind": "llm", "sample": 44,  "input_tokens": 795,  "output_tokens": 104,  "latency_ms": 674 },
+    "scenario_conversation": { "kind": "llm", "sample": 0,   "input_tokens": 995,  "output_tokens": 104,  "latency_ms": 700, "assumed_from": "conversation_turn + nota de escenario (~200 tokens)" },
+    "conversation_summary":  { "kind": "llm", "sample": 19,  "input_tokens": 1477, "output_tokens": 1224, "latency_ms": 3013 },
+    "practice_generation":   { "kind": "llm", "sample": 1,   "input_tokens": 1324, "output_tokens": 1996, "latency_ms": 8317 },
+    "deck_generation":       { "kind": "llm", "sample": 15,  "input_tokens": 1223, "output_tokens": 2170, "latency_ms": 5222, "retry_factor": 1.42 },
+    "topic_suggestion":      { "kind": "llm", "sample": 6,   "input_tokens": 502,  "output_tokens": 356,  "latency_ms": 1187 }
+  },
+  "profiles": {
+    "_comment": "HIPÓTESIS (no medidas): usos por alumno ACTIVO y día. LOW = repasa sobre todo sin IA; NORMAL = algo de Écrire/Parler y una conversación corta cada pocos días; HEAVY = usa la IA a diario. El único usuario real (que además prueba la app) hizo de media 2,6 correcciones, 10 grabaciones y 2 evaluaciones orales por día activo: está por encima de HEAVY en grabaciones.",
+    "low":    { "daily_active": 0.20, "uses": { "evaluate_writing": 0.2, "carnet_correction": 0.1, "speech_transcription": 1,  "evaluate_speaking": 0.3, "conversation_turn": 1,  "scenario_conversation": 0.5, "conversation_summary": 0.1, "deck_generation": 0.05, "practice_generation": 0.05, "topic_suggestion": 0.02, "delf_writing": 0.01, "delf_speaking": 0.01 } },
+    "normal": { "daily_active": 0.35, "uses": { "evaluate_writing": 0.6, "carnet_correction": 0.3, "speech_transcription": 4,  "evaluate_speaking": 1,   "conversation_turn": 4,  "scenario_conversation": 2,   "conversation_summary": 0.4, "deck_generation": 0.15, "practice_generation": 0.15, "topic_suggestion": 0.05, "delf_writing": 0.03, "delf_speaking": 0.03 } },
+    "heavy":  { "daily_active": 0.50, "uses": { "evaluate_writing": 2,   "carnet_correction": 1,   "speech_transcription": 15, "evaluate_speaking": 4,   "conversation_turn": 15, "scenario_conversation": 6,   "conversation_summary": 1.5, "deck_generation": 0.5,  "practice_generation": 0.5,  "topic_suggestion": 0.1,  "delf_writing": 0.15, "delf_speaking": 0.15 } }
+  },
+  "peak_hour_share": 0.15
+}

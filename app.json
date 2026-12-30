@@ -1,0 +1,91 @@
+{
+  "expo": {
+    "name": "OuiOui",
+    "slug": "OuiOuiApp",
+    "version": "1.0.0-beta.1",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "ouiouiapp",
+    "userInterfaceStyle": "automatic",
+    "android": {
+      "package": "com.ouioui.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#032965",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.POST_NOTIFICATIONS"
+      ],
+      "allowBackup": false,
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+      ]
+    },
+    "web": {
+      "output": "static",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#032965",
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 220
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "OuiOui usa el micrófono para tus ejercicios orales (Parler). Las grabaciones no se guardan.",
+          "enableBackgroundPlayback": false
+        }
+      ],
+      "expo-asset",
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "OuiOui usa el micrófono para tus ejercicios orales (Parler). Las grabaciones no se guardan.",
+          "speechRecognitionPermission": "OuiOui puede mostrar una transcripción provisional mientras hablas (experimental). La corrección usa siempre la transcripción final.",
+          "androidSpeechServicePackages": [
+            "com.google.android.googlequicksearchbox"
+          ]
+        }
+      ],
+      "expo-sharing",
+      [
+        "expo-notifications",
+        {
+          "color": "#1D5BD8"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "supportEmail": "",
+      "ads": {
+        "maxAdContentRating": "PG",
+        "nonPersonalizedOnly": true,
+        "minimumAge": 18
+      }
+    },
+    "ios": {
+      "icon": "./assets/images/icon.png",
+      "supportsTablet": false
+    },
+    "backgroundColor": "#F3F8FF"
+  }
+}
